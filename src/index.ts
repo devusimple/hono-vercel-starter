@@ -1,14 +1,16 @@
-import { Hono } from 'hono'
+import { Hono } from "hono";
+import bookApp from "./routes/book.routes.js";
+import postApp from "./routes/post.routes.js";
+import userApp from "./routes/user.routes.js";
 
-const app = new Hono()
+const app = new Hono();
 
-const welcomeStrings = [
-  "Hello Hono!",
-  "To learn more about Hono on Vercel, visit https://vercel.com/docs/frameworks/hono",
-]
+app.route("/api/books", bookApp);
+app.route("/api/posts", postApp);
+app.route("/api/users", userApp);
 
-app.get('/', (c) => {
-  return c.text(welcomeStrings.join('\n\n'))
-})
+app.get("/", (c) => {
+  return c.text("Hello from Hono!");
+});
 
-export default app
+export default app;
